@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savanna's Cleaning Services LLC | Atlanta, GA</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Lato', sans-serif; color: #3a3a3a; background: #fff; }
+
+    /* NAV */
+    nav {
+      background: #fff;
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid #f0e8e8;
+      box-shadow: 0 2px 16px rgba(180,130,130,0.08);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #7b5c7b;
+      letter-spacing: 0.5px;
+    }
+    .logo span { color: #c9a0a0; }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul a { color: #7b5c7b; text-decoration: none; font-size: 14px; letter-spacing: 0.5px; font-weight: 700; text-transform: uppercase; transition: color 0.2s; }
+    nav ul a:hover { color: #c9a0a0; }
+    .nav-cta {
+      background: #7b5c7b; color: #fff; padding: 10px 24px;
+      border-radius: 30px; font-weight: 700; text-decoration: none;
+      font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #c9a0a0; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #f9f0f0 0%, #f5eaf5 50%, #fdf6f0 100%);
+      padding: 110px 48px 90px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-text {}
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #c9a0a0;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #3a2a3a;
+      margin-bottom: 22px;
+    }
+    .hero h1 em { color: #7b5c7b; font-style: italic; }
+    .hero p {
+      font-size: 17px;
+      color: #6b5a5a;
+      line-height: 1.8;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: #7b5c7b; color: #fff; padding: 15px 36px;
+      border-radius: 30px; font-size: 14px; font-weight: 700;
+      text-decoration: none; letter-spacing: 0.5px; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #5c3f5c; }
+    .btn-secondary {
+      border: 2px solid #c9a0a0; color: #7b5c7b; padding: 15px 36px;
+      border-radius: 30px; font-size: 14px; font-weight: 700;
+      text-decoration: none; letter-spacing: 0.5px; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: #c9a0a0; color: #fff; }
+
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .hero-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(123,92,123,0.1);
+    }
+    .hero-card:first-child { margin-top: 30px; }
+    .hero-card .icon { font-size: 32px; margin-bottom: 10px; }
+    .hero-card .val { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #7b5c7b; }
+    .hero-card .lbl { font-size: 12px; color: #9a8a9a; margin-top: 4px; letter-spacing: 0.5px; }
+
+    /* DIVIDER */
+    .divider {
+      text-align: center;
+      padding: 12px;
+      background: #f9f0f0;
+      font-size: 13px;
+      color: #9a8a8a;
+      letter-spacing: 1px;
+      border-top: 1px solid #f0e0e0;
+      border-bottom: 1px solid #f0e0e0;
+    }
+    .divider span { color: #c9a0a0; margin: 0 12px; }
+
+    /* SERVICES */
+    .services-section { padding: 90px 48px; background: #fff; }
+    .services-inner { max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #c9a0a0; margin-bottom: 12px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 38px; color: #3a2a3a; margin-bottom: 14px; }
+    .section-sub { font-size: 16px; color: #7a6a6a; font-weight: 300; margin-bottom: 52px; max-width: 480px; line-height: 1.7; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+    .service-card {
+      background: linear-gradient(145deg, #fdf6f6, #f9f0f5);
+      border-radius: 16px;
+      padding: 36px 28px;
+      border: 1px solid #f0e0ec;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(123,92,123,0.12); }
+    .service-icon { font-size: 38px; margin-bottom: 18px; }
+    .service-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: #3a2a3a; margin-bottom: 10px; }
+    .service-card p { font-size: 14px; color: #7a6a6a; line-height: 1.7; font-weight: 300; }
+
+    /* ABOUT STRIP */
+    .about-strip {
+      background: linear-gradient(135deg, #7b5c7b 0%, #5c3f5c 100%);
+      padding: 80px 48px;
+      color: #fff;
+    }
+    .about-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-text .section-eyebrow { color: #e8c8e8; }
+    .about-text .section-title { color: #fff; font-size: 34px; margin-bottom: 20px; }
+    .about-text p { font-size: 16px; color: #e0d0e0; line-height: 1.85; font-weight: 300; margin-bottom: 14px; }
+    .about-features { display: flex; flex-direction: column; gap: 20px; }
+    .feature { display: flex; gap: 16px; align-items: flex-start; }
+    .feature-dot {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .feature-text h4 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .feature-text p { font-size: 13px; color: #d0b8d0; line-height: 1.6; margin: 0; }
+
+    /* CHECKLIST */
+    .checklist-section { background: #fdf6f6; padding: 90px 48px; }
+    .checklist-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+    .checklist-text .section-title { font-size: 34px; margin-bottom: 20px; }
+    .checklist-text p { font-size: 15px; color: #7a6a6a; line-height: 1.8; font-weight: 300; }
+    .checklist-list h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: #3a2a3a; margin-bottom: 20px; }
+    .checklist-list ul { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .checklist-list ul li { display: flex; align-items: center; gap: 13px; font-size: 15px; color: #5a4a5a; }
+    .checklist-list ul li::before {
+      content: "✓";
+      background: #7b5c7b; color: #fff;
+      border-radius: 50%; width: 22px; height: 22px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+    }
+
+    /* REVIEWS */
+    .reviews-section { background: #fff; padding: 90px 48px; }
+    .reviews-inner { max-width: 1100px; margin: 0 auto; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px; }
+    .review-card {
+      background: linear-gradient(145deg, #fdf6f6, #f9f0f5);
+      border-radius: 16px; padding: 30px 28px;
+      border: 1px solid #f0e0ec;
+    }
+    .stars { color: #c9a0a0; font-size: 18px; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-card p { font-size: 15px; color: #5a4a5a; line-height: 1.75; font-style: italic; margin-bottom: 18px; font-weight: 300; }
+    .reviewer { font-size: 14px; font-weight: 700; color: #7b5c7b; }
+    .reviewer-loc { font-size: 13px; color: #b0a0b0; margin-top: 2px; }
+
+    /* CONTACT */
+    .contact-section { background: linear-gradient(135deg, #f9f0f0 0%, #f5eaf5 100%); padding: 90px 48px; }
+    .contact-inner { max-width: 900px; margin: 0 auto; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 48px; }
+    .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: #3a2a3a; margin-bottom: 28px; }
+    .contact-detail { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .contact-detail .icon { font-size: 20px; }
+    .contact-detail .text { font-size: 15px; color: #5a4a5a; }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .contact-form input, .contact-form textarea, .contact-form select {
+      padding: 14px 18px; border: 1px solid #e8d8e8; border-radius: 10px;
+      font-size: 15px; font-family: 'Lato', sans-serif; color: #3a3a3a;
+      outline: none; background: #fff; transition: border-color 0.2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { border-color: #c9a0a0; }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .contact-form button {
+      background: #7b5c7b; color: #fff; padding: 16px;
+      border: none; border-radius: 30px; font-size: 15px;
+      font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .contact-form button:hover { background: #5c3f5c; }
+
+    /* FOOTER */
+    footer {
+      background: #3a2a3a;
+      color: #c0b0c0;
+      padding: 36px 48px;
+      text-align: center;
+      font-size: 14px;
+    }
+    footer strong { color: #e8d8e8; }
+    footer .tagline { font-family: 'Playfair Display', serif; font-style: italic; color: #c9a0a0; font-size: 15px; margin-bottom: 10px; }
+
+    /* DEMO BANNER */
+    .demo-banner {
+      background: linear-gradient(90deg, #ff6b35, #f7931e);
+      color: #fff; text-align: center; padding: 14px 20px;
+      font-size: 15px; font-weight: 700;
+    }
+    .demo-banner a { color: #fff; text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .hero, .about-inner, .checklist-inner, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding: 60px 24px; }
+      .hero h1 { font-size: 36px; }
+      nav ul { display: none; }
+      .services-section, .about-strip, .checklist-section, .reviews-section, .contact-section { padding: 60px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div class="demo-banner">
+  🌐 WEBSITE PREVIEW — Created for Savanna's Cleaning Services LLC by Skystone Digital | <a href="mailto:morgan@skystonedigital.com">Claim your site for $149</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Savanna's <span>Cleaning Services</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Book Now</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Cleaning</a>
+</nav>
+
+<!-- HERO -->
+<div style="background: linear-gradient(135deg, #f9f0f0 0%, #f5eaf5 50%, #fdf6f0 100%);">
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">✨ Licensed & Insured · Atlanta, GA</div>
+      <h1>A Home That Feels <em>Truly Clean</em></h1>
+      <p>Savanna's Cleaning Services brings a boutique touch to every home — detailed, reliable, and done with genuine care for your space.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Book a Cleaning</a>
+        <a href="tel:7706162856" class="btn-secondary">📞 (770) 616-2856</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="icon">🏠</div>
+        <div class="val">500+</div>
+        <div class="lbl">Homes Cleaned</div>
+      </div>
+      <div class="hero-card" style="margin-top:30px;">
+        <div class="icon">⭐</div>
+        <div class="val">4.9</div>
+        <div class="lbl">Average Rating</div>
+      </div>
+      <div class="hero-card">
+        <div class="icon">🛡️</div>
+        <div class="val">100%</div>
+        <div class="lbl">Licensed & Insured</div>
+      </div>
+      <div class="hero-card" style="margin-top:30px;">
+        <div class="icon">💜</div>
+        <div class="val">5+</div>
+        <div class="lbl">Years of Service</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider">
+  Residential Cleaning <span>✦</span> Deep Cleans <span>✦</span> Move In / Out <span>✦</span> Recurring Service <span>✦</span> Licensed & Insured
+</div>
+
+<!-- SERVICES -->
+<div class="services-section" id="services">
+  <div class="services-inner">
+    <div class="section-eyebrow">What We Offer</div>
+    <div class="section-title">Our Cleaning Services</div>
+    <p class="section-sub">Every service is performed with the same care and attention to detail — because your home deserves nothing less.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🧹</div>
+        <h3>Standard Cleaning</h3>
+        <p>Our signature maintenance clean — every room refreshed, surfaces wiped, floors vacuumed and mopped, bathrooms disinfected.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🫧</div>
+        <h3>Deep Cleaning</h3>
+        <p>A thorough top-to-bottom clean including baseboards, inside cabinets, appliances, grout lines, and every overlooked corner.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏡</div>
+        <h3>Move In / Move Out</h3>
+        <p>Get your full deposit back or welcome yourself into a spotless new home — we clean every inch before the transition.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛏️</div>
+        <h3>Airbnb Turnover</h3>
+        <p>Quick, reliable turnovers between guests — full clean, fresh linens, and your property staged and ready to impress.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📅</div>
+        <h3>Recurring Service</h3>
+        <p>Weekly, bi-weekly, or monthly visits at a preferred rate — consistent care so your home always feels its best.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Post-Construction</h3>
+        <p>Dust, debris, and construction residue removed completely — your newly renovated space cleaned and ready to enjoy.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-strip" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-eyebrow">Our Story</div>
+      <div class="section-title">More Than Just a Clean Home</div>
+      <p>Savanna's Cleaning Services LLC was built on a simple belief: every home deserves to feel like a sanctuary. We bring a personal, boutique approach to every job — not a rushed, cookie-cutter service.</p>
+      <p>We're licensed, insured, and proud to serve our community. When you book with us, you're trusting us with your home — and we take that seriously.</p>
+    </div>
+    <div class="about-features">
+      <div class="feature">
+        <div class="feature-dot">🛡️</div>
+        <div class="feature-text">
+          <h4>Licensed & Insured</h4>
+          <p>Fully covered for your peace of mind on every single visit.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-dot">💜</div>
+        <div class="feature-text">
+          <h4>Detail-Obsessed</h4>
+          <p>We don't just clean what's visible — we clean what matters.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-dot">📅</div>
+        <div class="feature-text">
+          <h4>Flexible Scheduling</h4>
+          <p>We work around your life — weekdays, weekends, and last-minute openings available.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-dot">⭐</div>
+        <div class="feature-text">
+          <h4>Satisfaction Guaranteed</h4>
+          <p>If something isn't right, we'll make it right. Your happiness is the standard.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<div class="checklist-section">
+  <div class="checklist-inner">
+    <div class="checklist-text">
+      <div class="section-eyebrow">Our Standard</div>
+      <div class="section-title">What's Always Included</div>
+      <p>Every Savanna's visit follows a detailed checklist — we don't skip rooms or cut corners. From the floors to the ceiling fans, your home gets the full treatment every time.</p>
+    </div>
+    <div class="checklist-list">
+      <h3>Every Cleaning Includes:</h3>
+      <ul>
+        <li>Vacuum all carpets, rugs & upholstery</li>
+        <li>Mop all hard floor surfaces</li>
+        <li>Dust furniture, shelves & ceiling fans</li>
+        <li>Clean & disinfect all bathrooms</li>
+        <li>Wipe kitchen counters & appliances</li>
+        <li>Clean mirrors & glass surfaces</li>
+        <li>Empty all trash cans</li>
+        <li>Make beds (linen change available)</li>
+        <li>Wipe light switches & door handles</li>
+        <li>Spot-clean walls & baseboards</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="reviews-section" id="reviews">
+  <div class="reviews-inner">
+    <div class="section-eyebrow">Kind Words</div>
+    <div class="section-title">What Our Clients Say</div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p>"Savanna's is the only cleaning service I trust in my home. Every visit is immaculate — she goes above and beyond what I ever expected. My house feels like a hotel after she's done."</p>
+        <div class="reviewer">Angela W.</div>
+        <div class="reviewer-loc">Atlanta, GA</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p>"I hired Savanna's for a move-out clean and got every penny of my deposit back. The landlord was speechless. I will never use anyone else — absolute perfection."</p>
+        <div class="reviewer">Marcus D.</div>
+        <div class="reviewer-loc">Savannah, GA</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p>"She handles my Airbnb property and my guests consistently rate cleanliness 5 stars. Reliable, thorough, communicates well, and genuinely cares about the work. Couldn't ask for more."</p>
+        <div class="reviewer">Tasha F.</div>
+        <div class="reviewer-loc">Atlanta, GA</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow">Get in Touch</div>
+    <div class="section-title">Book Your Cleaning</div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>We'd Love to Hear From You</h3>
+        <div class="contact-detail"><span class="icon">📞</span><span class="text">(770) 616-2856</span></div>
+        <div class="contact-detail"><span class="icon">📧</span><span class="text">savannascleaning@gmail.com</span></div>
+        <div class="contact-detail"><span class="icon">📍</span><span class="text">Serving Atlanta, GA and surrounding areas</span></div>
+        <div class="contact-detail"><span class="icon">🕐</span><span class="text">Mon–Sat: 8am – 6pm · Last-minute openings available</span></div>
+        <div class="contact-detail"><span class="icon">💜</span><span class="text">$50 deposit required for new clients to hold your spot</span></div>
+      </div>
+      <form class="contact-form" onsubmit="return false;">
+        <input type="text" placeholder="Your Name" required />
+        <input type="tel" placeholder="Phone Number" required />
+        <input type="email" placeholder="Email Address" />
+        <select>
+          <option value="">Type of cleaning?</option>
+          <option>Standard Cleaning</option>
+          <option>Deep Cleaning</option>
+          <option>Move In / Move Out</option>
+          <option>Airbnb / Rental Turnover</option>
+          <option>Post-Construction</option>
+          <option>Recurring Service</option>
+        </select>
+        <select>
+          <option value="">Home size?</option>
+          <option>Studio / 1 Bedroom</option>
+          <option>2 Bedrooms</option>
+          <option>3 Bedrooms</option>
+          <option>4+ Bedrooms</option>
+        </select>
+        <textarea placeholder="Any special requests, pets, access info, or preferred dates..."></textarea>
+        <button type="submit">Request My Cleaning →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="tagline">"A home that feels truly clean."</div>
+  <p>© 2026 <strong>Savanna's Cleaning Services LLC</strong> · Atlanta, GA · Licensed & Insured · All Rights Reserved</p>
+  <p style="margin-top: 10px; font-size: 12px; color: #9a7a9a;">Website by <strong style="color:#c9a0a0;">Skystone Digital</strong> · morgan@skystonedigital.com</p>
+</footer>
+
+</body>
+</html>
